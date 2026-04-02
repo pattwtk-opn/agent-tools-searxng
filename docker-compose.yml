@@ -1,0 +1,23 @@
+# SearXNG only — run from this directory:
+#   cd infrastructure/searxng && docker compose up -d
+#
+# Default host port 8888 avoids clashing with repo-root compose (8080) and other stacks.
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng-local
+    ports:
+      - "${SEARXNG_HOST_PORT:-8888}:8080"
+    volumes:
+      # Writable mount (no :ro) — official image entrypoint chowns /etc/searxng
+      - ./settings.yml:/etc/searxng/settings.yml
+      - searxng_cache:/var/cache/searxng
+    environment:
+      - SEARXNG_BASE_URL=http://127.0.0.1:${SEARXNG_HOST_PORT:-8888}
+
+    # Optional: build a local image that bakes settings.yml (see Dockerfile)
+    # image: searxng-local:latest
+    # build: .
+
+volumes:
+  searxng_cache:

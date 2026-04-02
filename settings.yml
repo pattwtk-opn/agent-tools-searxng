@@ -1,0 +1,35 @@
+# SearXNG 2026.x – merged with upstream defaults (see docs.searxng.org use_default_settings).
+# Extra engines reduce all-or-nothing failures when one engine returns CAPTCHA or rate limits.
+# App-side: ray-core can set SEARXNG_DEFAULT_ENGINES / SEARXNG_RESCUE_ENGINES so the first JSON
+# request does not rely only on this instance’s merge order. DuckDuckGo omitted (CAPTCHA); qwant/startpage
+# omitted when unstable (rate-limit / HTML instead of JSON).
+use_default_settings:
+  engines:
+    keep_only:
+      - brave
+      - bing
+      - wikipedia
+
+general:
+  instance_name: "RAY SearXNG"
+
+search:
+  safe_search: 0
+  autocomplete: "google"
+  default_lang: "en"
+  formats:
+    - html
+    - json
+
+server:
+  secret_key: "change-this-to-a-long-random-string-in-production"
+  bind_address: "0.0.0.0"
+  port: 8080
+  limiter: false
+  image_proxy: true
+  method: "GET"
+
+ui:
+  default_theme: simple
+  theme_args:
+    simple_style: dark
